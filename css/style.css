@@ -138,6 +138,30 @@ figcaption { margin-top: .5rem; color: var(--texto-suave); font-size: .95rem; }
 .duas-colunas { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1.4fr; align-items: start; }
 @media (max-width: 760px) { .duas-colunas { grid-template-columns: 1fr; } }
 
+/*Grade mural*/
+.mural {
+  columns: 3 260px;      
+  column-gap: 1rem;
+}
+.mural figure {
+  break-inside: avoid;  
+  margin: 0 0 1rem;
+  background: var(--ameixa);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.mural img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .3s;
+}
+.mural figure:hover img { transform: scale(1.03); }
+.mural figcaption {
+  margin: 0;
+  padding: .6rem .9rem .8rem;
+}
+
 /*Ficha do personagem*/
 .ficha { margin: 0; }
 .ficha div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid #ffffff22; }
