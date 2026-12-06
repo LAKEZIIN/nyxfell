@@ -103,6 +103,24 @@ section + section { margin-top: 3.5rem; }
 .links-rapidos a span { font: 400 1rem var(--corpo); color: var(--texto-suave); }
 .links-rapidos a:hover { color: var(--lavanda); }
 
+.sobre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.sobre-texto { flex: 1; }
+.sobre-img {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .sobre { flex-direction: column; align-items: flex-start; }
+  .sobre-img { width: 170px; }
+}
+
 /*Espaço reservado de imagem:*/
 .img-vazia {
   background: var(--ameixa);
