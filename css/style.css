@@ -130,6 +130,11 @@ section + section { margin-top: 3.5rem; }
   display: grid; place-items: center;
   color: var(--texto-suave); font-size: .95rem; text-align: center; padding: 1rem;
 }
+.img-personagem {
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio);
+}
 .img-vazia.larga { aspect-ratio: 16 / 9; }
 figure { margin: 0; }
 figcaption { margin-top: .5rem; color: var(--texto-suave); font-size: .95rem; }
@@ -196,3 +201,40 @@ footer {
   text-align: center; padding: 2rem 1rem; color: var(--texto-suave); font-size: .95rem;
   border-top: 4px solid transparent; border-image: var(--sol-lua) 1;
 }
+
+/*Imagens personagem*/
+.troca { display: grid; }
+.troca img {
+  grid-area: 1 / 1;         
+  width: 100%;
+  height: auto;
+  transition: opacity .35s;
+}
+.troca img + img { opacity: 0; }
+
+@media (hover: hover) {
+  .troca:hover img:first-child { opacity: 0; }
+  .troca:hover img + img { opacity: 1; }
+}
+
+.troca.alt img:first-child { opacity: 0; }
+.troca.alt img + img { opacity: 1; }
+
+.troca-btn {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-lua);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .6rem 1.2rem;
+  font: 800 .95rem var(--titulo);
+  cursor: pointer;
+}
+@media (hover: none) { .troca-btn { display: inline-block; } }
+
+.duas-colunas.invertida { grid-template-columns: 1.4fr 1fr; }
+@media (max-width: 760px) {
+  .duas-colunas.invertida .troca-wrap { order: -1; }  /* imagem em cima no celular */
+}
+section.duas-colunas + section.duas-colunas { margin-top: 4rem; }
