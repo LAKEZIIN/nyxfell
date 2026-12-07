@@ -1,9 +1,10 @@
-document.getElementById('ano').textContent = new Date().getFullYear();
+const ano = document.getElementById('ano');
+if (ano) ano.textContent = new Date().getFullYear();
 
-document.querySelectorAll('.troca-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const troca = btn.previousElementSibling;
-    const ativo = troca.classList.toggle('alt');
-    btn.setAttribute('aria-pressed', ativo);
-  });
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.troca-btn');
+  if (!btn) return;
+  const troca = btn.closest('.troca-wrap').querySelector('.troca');
+  const ativo = troca.classList.toggle('alt');
+  btn.setAttribute('aria-pressed', ativo);
 });
