@@ -233,8 +233,10 @@ footer {
 }
 @media (hover: none) { .troca-btn { display: inline-block; } }
 
-.duas-colunas.invertida { grid-template-columns: 1.4fr 1fr; }
+@media (min-width: 761px) {
+  .duas-colunas.invertida { grid-template-columns: 1.4fr 1fr; }
+}
 @media (max-width: 760px) {
-  .duas-colunas.invertida .troca-wrap { order: -1; }  /* imagem em cima no celular */
+  .duas-colunas.invertida .troca-wrap { order: -1; }
 }
 section.duas-colunas + section.duas-colunas { margin-top: 4rem; }
